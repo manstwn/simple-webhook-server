@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Webhook Manager Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        mono: ["JetBrains Mono", "monospace"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 admin-page">
+    <nav class="border-b border-slate-200 dark:border-slate-800 bg-card-light dark:bg-card-dark sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="material-icons-round text-primary text-3xl">webhook</span>
+                    <h1 class="text-xl font-bold tracking-tight">Webhook Manager</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="openSettings"
+                        class="p-2 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
+                        title="Global Settings">
+                        <span class="material-icons-round">settings</span>
+                    </button>
+                    <div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+                    <button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        onclick="document.documentElement.classList.toggle('dark')">
+                        <span class="material-icons-round dark:hidden">dark_mode</span>
+                        <span class="material-icons-round hidden dark:block">light_mode</span>
+                    </button>
+                    <button id="logoutBtn"
+                        class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 rounded-lg transition-all">
+                        <span class="material-icons-round text-sm">logout</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Creation Section -->
+        <section
+            class="mb-8 p-6 bg-card-light dark:bg-card-dark border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm">
+            <h2
+                class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4 flex items-center gap-2">
+                <span class="material-icons-round text-lg">add_circle_outline</span>
+                Create New Invitation
+            </h2>
+            <form id="createForm" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                <div class="space-y-1">
+                    <label class="text-xs font-medium text-slate-500 dark:text-slate-400 ml-1">Slug (ID)</label>
+                    <input id="newId" required
+                        class="w-full bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary dark:text-white placeholder-slate-400 dark:placeholder-slate-600 px-3 py-2 text-sm"
+                        placeholder="e.g. birthday-bash" type="text" />
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-medium text-slate-500 dark:text-slate-400 ml-1">Display Name</label>
+                    <input id="newName" required
+                        class="w-full bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary dark:text-white placeholder-slate-400 dark:placeholder-slate-600 px-3 py-2 text-sm"
+                        placeholder="e.g. Birthday Bash" type="text" />
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-medium text-slate-500 dark:text-slate-400 ml-1">Description</label>
+                    <input id="newDesc"
+                        class="w-full bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary dark:text-white placeholder-slate-400 dark:placeholder-slate-600 px-3 py-2 text-sm"
+                        placeholder="Optional details..." type="text" />
+                </div>
+                <button
+                    class="bg-primary hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 h-[38px]"
+                    type="submit">
+                    <span class="material-icons-round text-sm">add</span>
+                    Create
+                </button>
+            </form>
+        </section>
+
+        <!-- Table Section -->
+        <div
+            class="overflow-hidden border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm bg-card-light dark:bg-card-dark">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+                            <th
+                                class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Details</th>
+                            <th
+                                class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Endpoints (Click to copy)</th>
+                            <th
+                                class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Stats</th>
+                            <th
+                                class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-center">
+                                Status</th>
+                            <th
+                                class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-right">
+                                Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invitationsBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 hidden backdrop-blur-sm">
+        <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-2xl w-full max-w-md border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Edit Invitation</h3>
+                <button onclick="closeModal('editModal')"
+                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <form id="editForm" class="space-y-4">
+                <input type="hidden" id="editId">
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Display
+                        Name</label>
+                    <input type="text" id="editName" required
+                        class="w-full bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-primary focus:border-primary dark:text-white">
+                </div>
+                <!-- Removed Rate Limit per invite -->
+                <button type="submit"
+                    class="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition-colors">Save
+                    Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Global Settings Modal -->
+    <div id="settingsModal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 hidden backdrop-blur-sm">
+        <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-2xl w-full max-w-lg border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-2">
+                    <span class="material-icons-round text-primary">settings</span>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Global Configuration</h3>
+                </div>
+                <button onclick="closeModal('settingsModal')"
+                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <form id="settingsForm" class="space-y-6">
+                <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                        <span class="material-icons-round text-sm">security</span> Protection
+                    </h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Rate Limit
+                                (Requests)</label>
+                            <input type="number" id="globalRate" required
+                                class="w-full bg-card-light dark:bg-card-dark border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-primary dark:text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Window
+                                (ms)</label>
+                            <input type="number" id="globalWindow" required
+                                class="w-full bg-card-light dark:bg-card-dark border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-primary dark:text-white"
+                                placeholder="1000 = 1s">
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-2">Limits requests per IP address globally across all
+                        webhooks.</p>
+                </div>
+
+                <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                        <span class="material-icons-round text-sm">language</span> CORS
+                    </h4>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Allowed
+                            Domains</label>
+                        <input type="text" id="allowedDomains"
+                            class="w-full bg-card-light dark:bg-card-dark border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-primary dark:text-white"
+                            placeholder="* or domain1.com, domain2.com">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition-colors">Save
+                    Configuration</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="msgModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 hidden backdrop-blur-sm">
+        <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-xl shadow-2xl w-full max-w-2xl h-[80vh] flex flex-col border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between items-center mb-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+                <h3 id="msgTitle" class="text-lg font-bold text-slate-900 dark:text-white">Messages</h3>
+                <button onclick="closeModal('msgModal')"
+                    class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div id="msgList" class="flex-1 overflow-y-auto pr-2 space-y-3 custom-scrollbar">
+                <!-- Messages injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="fixed bottom-6 right-6 hidden transform transition-all duration-300 translate-y-2 opacity-0 z-[100]">
+        <div
+            class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-lg shadow-2xl flex items-center gap-3">
+            <span id="toastIcon" class="material-icons-round text-green-400 dark:text-green-600">check_circle</span>
+            <span id="toastMsg" class="text-sm font-medium">Notification</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

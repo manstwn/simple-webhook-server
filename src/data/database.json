@@ -1,0 +1,86 @@
+{
+  "invitations": [
+    {
+      "id": "verify-1770030067006",
+      "name": "Verify",
+      "rateLimit": 5,
+      "messages": [
+        {
+          "name": "Tester",
+          "message": "Hello",
+          "timestamp": "18.35 02/02/2026"
+        }
+      ],
+      "created_at": "2026-02-02T11:01:07.009Z",
+      "is_active": true
+    },
+    {
+      "id": "verify-1770030240773",
+      "name": "Verify",
+      "rateLimit": 5,
+      "messages": [
+        {
+          "name": "Tester",
+          "message": "Hello",
+          "timestamp": "18.35 02/02/2026"
+        }
+      ],
+      "created_at": "2026-02-02T11:04:00.774Z",
+      "is_active": true
+    },
+    {
+      "id": "asd2",
+      "name": "asd2",
+      "desc": "asd2",
+      "rateLimit": 10,
+      "messages": [
+        {
+          "name": "John",
+          "message": "Hello World",
+          "timestamp": "18.35 02/02/2026"
+        },
+        {
+          "name": "John",
+          "message": "Hello World",
+          "timestamp": "18.36 02/02/2026"
+        },
+        {
+          "name": "John",
+          "message": "Hello World",
+          "timestamp": "18.43 02/02/2026"
+        },
+        {
+          "name": "John",
+          "message": "Hello World",
+          "timestamp": "18.43 02/02/2026"
+        }
+      ],
+      "created_at": "2026-02-02T11:05:18.167Z",
+      "is_active": true
+    },
+    {
+      "id": "asd22",
+      "name": "asd22",
+      "desc": "asd22",
+      "rateLimit": 10,
+      "messages": [],
+      "created_at": "2026-02-02T11:10:24.515Z",
+      "is_active": true
+    },
+    {
+      "id": "asd11",
+      "name": "asd1",
+      "desc": "asd1",
+      "rateLimit": 10,
+      "messages": [],
+      "created_at": "2026-02-02T11:16:50.496Z",
+      "is_active": true
+    }
+  ],
+  "settings": {
+    "rateLimit": 10,
+    "rateWindowMs": 1000,
+    "corsEnabled": true,
+    "corsAllowedDomains": "*"
+  }
+}

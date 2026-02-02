@@ -1,0 +1,19 @@
+/* 
+  Styles are largely handled by Tailwind CSS in the HTML files.
+  This file remains for any specific overrides or third-party integrations not covered by Tailwind.
+*/
+
+:root {
+    --primary: #3b82f6;
+    --bg-dark: #0f172a;
+}
+
+/* Ensure hidden utility always works */
+.hidden {
+    display: none !important;
+}
+
+/* Any other global styles */
+body {
+    font-family: 'Inter', sans-serif;
+}
