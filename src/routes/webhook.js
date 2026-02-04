@@ -78,19 +78,31 @@ router.post('/:id', (req, res) => {
     if (!invite) return res.status(404).json({ error: 'Invitation not found' });
     if (!invite.is_active) return res.status(403).json({ error: 'Invitation closed' });
 
-    if (name && message) {
-        invite.messages.push({
-            name,
-            message,
-            timestamp: formatTimestamp()
-        });
+    // Handle different payload types
+    let savedName = 'Webhook Event';
+    let savedMessage = '';
+
+    if (typeof req.body === 'string') {
+        savedMessage = req.body;
+    } else if (typeof req.body === 'object') {
+        if (req.body.name && req.body.message) {
+            savedName = req.body.name;
+            savedMessage = req.body.message;
+        } else {
+            savedMessage = JSON.stringify(req.body);
+        }
     } else {
-        invite.messages.push({
-            name: 'Webhook Event',
-            message: JSON.stringify(req.body).substring(0, 500),
-            timestamp: formatTimestamp()
-        });
+        savedMessage = String(req.body);
     }
+
+    // Truncate if too long
+    if (savedMessage.length > 500) savedMessage = savedMessage.substring(0, 500) + '...';
+
+    invite.messages.push({
+        name: savedName,
+        message: savedMessage,
+        timestamp: formatTimestamp()
+    });
 
     writeDB(db);
     res.json({ success: true });
